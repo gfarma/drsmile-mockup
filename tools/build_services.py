@@ -302,16 +302,10 @@ for c in CATS:
         page(sub_url(c, s), t, (d["lead"] if d else "%s στο DrSmile Πολυοδοντιατρείο, Εύοσμος Θεσσαλονίκης." % t), body + CTA)
         count += 1
 
-# μενού «Υπηρεσίες»: κάθε κατηγορία δείχνει στη σελίδα της
-def fix_menu(f):
-    t = io.open(f, encoding="utf-8").read()
-    for c in CATS:
-        name = c[1]
-        t = re.sub(r'<a href="[^"]*">%s</a>' % re.escape(name), '<a href="%s">%s</a>' % (cat_url(c), name), t)
-    io.open(f, "w", encoding="utf-8", newline="").write(t)
-
-pages = ["index-v10.html", "team.html", "space.html", "faq.html"] + [f for f in os.listdir(".") if f.startswith("yp-")]
-for f in pages: fix_menu(f)
+# Το μενού «Υπηρεσίες» το γράφει ολόκληρο το drill-down παρακάτω (markers svc-menu).
+# ΠΡΟΣΟΧΗ: παλιά εδώ υπήρχε αντικατάσταση links βάσει ονόματος, που χτυπούσε και το μενού
+# «Gallery περιστατικών» (ίδια ονόματα κατηγοριών). Το Gallery το γράφει το build_gallery.py.
+pages = ["index-v10.html", "team.html", "space.html", "faq.html"] + [f for f in os.listdir(".") if f.startswith(("yp-", "gallery"))]
 print("σελίδες υπηρεσιών:", count, "· με κείμενο:", len(CONTENT))
 
 # ---- μενού «Υπηρεσίες»: drill-down όπως το «Κατηγορίες» του fshome.gr. Πατάς κατηγορία,
