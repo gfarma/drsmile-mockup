@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Σχέδιο θεραπείας | DrSmile Πολυοδοντιατρείο, Εύοσμος Θεσσαλονίκης</title>
-<meta name="description" content="Σχέδιο θεραπείας στο DrSmile Πολυοδοντιατρείο, Εύοσμος Θεσσαλονίκης.">
+<title>Εξατομικευμένο σχέδιο θεραπείας | DrSmile Πολυοδοντιατρείο, Εύοσμος Θεσσαλονίκης</title>
+<meta name="description" content="Κάθε χαμόγελο είναι μοναδικό. Το ίδιο και η φροντίδα που χρειάζεται!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..600;1,400..600&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
@@ -165,6 +165,17 @@ body.nav-open .fab-stack{display:none}
 .svc-hero p{font-size:16px;line-height:1.8;color:var(--charcoal-2);margin-bottom:12px}
 .epi .so{font-size:14px;color:var(--muted);margin-bottom:22px}
 .epi-hr{border:0;border-top:1px solid var(--line);width:120px;margin:0 auto 18px}
+.slead{font-family:var(--fs);font-style:italic;font-size:clamp(19px,2vw,24px);color:var(--gold-deep);margin-bottom:14px;line-height:1.4}
+.ssub{margin-top:22px}.ssub h3{font-size:16px;font-weight:700;margin-bottom:2px}
+.fsub{font-family:var(--fs);font-style:italic;color:var(--gold-deep);font-size:17px;margin:2px 0 8px}
+.feats.cols-2{grid-template-columns:repeat(2,1fr)}.feats.cols-4{grid-template-columns:repeat(2,1fr)}
+.feats:has(.feat:nth-child(5)){grid-template-columns:repeat(3,1fr)}
+.sinfo{margin:34px auto 0;max-width:980px}
+.fi-missing{border:1.5px dashed var(--gold-soft);color:var(--gold-deep);font-size:26px}
+.ph.missing{min-height:260px}
+.slinks{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.slinks a{padding:12px 22px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:14px;color:var(--gold-deep);background:var(--warm-white)}
+.slinks a:hover{background:var(--gold-deep);color:#fff}
 .svc-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 .svc-intro p{font-size:16.5px;line-height:1.85;color:var(--charcoal-2);margin-bottom:14px}
 .ph{border:1.5px dashed var(--gold-soft);background:rgba(233,217,184,.18);border-radius:220px 220px 20px 20px;min-height:340px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--gold-deep);font-size:13px;font-weight:600;letter-spacing:.04em}
@@ -208,7 +219,7 @@ body.nav-open .fab-stack{display:none}
 .subgroup:first-child{margin-top:0}
 .subgroup h3{font-family:var(--fs);font-size:26px;font-weight:400;margin-bottom:16px;color:var(--gold-deep)}
 .cat-ic{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 18px;display:block}
-@media(max-width:920px){.svc-hero,.svc-intro,.split{grid-template-columns:1fr;gap:28px}.split.rev>.ph{order:0}.feats{grid-template-columns:1fr}.subgrid{grid-template-columns:1fr 1fr}.ph{min-height:280px}}
+@media(max-width:920px){.svc-hero,.svc-intro,.split{grid-template-columns:1fr;gap:28px}.split.rev>.ph{order:0}.feats,.feats.cols-2,.feats.cols-4,.feats:has(.feat:nth-child(5)){grid-template-columns:1fr}.subgrid{grid-template-columns:1fr 1fr}.ph{min-height:280px}}
 @media(max-width:560px){.subgrid{grid-template-columns:1fr}.whybox{padding:28px 22px}.feat{border-radius:120px 120px 18px 18px}}
 </style>
 <style id="svc-menu-css">
@@ -293,8 +304,11 @@ body.nav-open .fab-stack{display:none}
 </div>
 
 <nav class="wrap crumbs"><a href="index-v10.html">Αρχική</a> <span>/</span> <a href="index-v10.html#services">Υπηρεσίες</a> <span>/</span> <a href="yp-geniki.html">Γενική Οδοντιατρική</a> <span>/</span> <span>Σχέδιο θεραπείας</span></nav>
-<header class="wrap page-hero"><span class="label">Γενική Οδοντιατρική</span><h1>Σχέδιο θεραπείας</h1></header>
-<section class="sec"><div class="wrap"><div class="pending"><i class="ti ti-pencil" style="font-size:26px;color:var(--gold-deep)"></i><p style="margin-top:10px">Το κείμενο αυτής της σελίδας έρχεται σύντομα από το DrSmile.</p></div></div></section>
+<header class="wrap svc-hero"><div><span class="label">Γενική Οδοντιατρική</span><h1>Εξατομικευμένο σχέδιο θεραπείας</h1><p class="lead-q">Κάθε χαμόγελο είναι μοναδικό. Το ίδιο και η φροντίδα που χρειάζεται!</p><p>Κάθε ασθενής έχει διαφορετικές ανάγκες, επιθυμίες και προτεραιότητες.</p><p>Γι&#x27; αυτό, στο DrSmile, στον Εύοσμο Θεσσαλονίκης, η οδοντιατρική φροντίδα δεν περιορίζεται στην αντιμετώπιση μεμονωμένων προβλημάτων, αλλά σχεδιάζεται συνολικά.</p><p>Μέσα από τη συνεργασία οδοντιάτρων διαφορετικών ειδικοτήτων, διαμορφώνεται ένα εξατομικευμένο σχέδιο θεραπείας, με στόχο την υγεία, τη λειτουργικότητα και την αισθητική του χαμόγελού σας.</p><p><strong>Γιατί μπορεί να χρειάζεστε περισσότερους από έναν ειδικούς, αλλά όχι περισσότερα από ένα οδοντιατρεία!</strong></p></div><figure class="sph"><img src="assets/services/sxedio-hero.webp" alt="" loading="lazy" width="934" height="1400"></figure></header>
+<section class="sec"><div class="wrap"><h2 class="svc-h2">Τι κερδίζετε με το εξατομικευμένο σχέδιο θεραπείας του DrSmile;</h2><div class="feats"><div class="feat"><div class="fi"><img src="assets/services/ic-sx-1.webp" alt=""></div><h3>Όλη η οδοντιατρική φροντίδα σε έναν χώρο</h3><p>Από την απλή πρόληψη έως τις πιο σύνθετες αποκαταστάσεις, παρέχεται ένα ευρύ φάσμα οδοντιατρικών υπηρεσιών, χωρίς να απαιτείται η αναζήτηση διαφορετικών οδοντιατρείων για κάθε θεραπεία.</p></div><div class="feat"><div class="fi"><img src="assets/services/ic-sx-2.webp" alt=""></div><h3>Μία ομάδα που συνεργάζεται για το χαμόγελό σας</h3><p>Όταν απαιτείται η συμβολή περισσότερων ειδικών, οι θεραπευτικές επιλογές αξιολογούνται συνδυαστικά και διαμορφώνεται ένα κοινό σχέδιο αντιμετώπισης, με στόχο τη συνέχεια και τη συνοχή της φροντίδας σας.</p></div><div class="feat"><div class="fi"><img src="assets/services/ic-sx-3.webp" alt=""></div><h3>Ξεκάθαρες επιλογές, χωρίς αβεβαιότητα</h3><p>Παρουσιάζονται οι ανάγκες που έχουν εντοπιστεί, οι διαθέσιμες θεραπευτικές λύσεις, η εκτιμώμενη διάρκεια και το κόστος τους, ώστε κάθε απόφαση να λαμβάνεται με πλήρη ενημέρωση και σιγουριά.</p></div><div class="feat"><div class="fi"><img src="assets/services/ic-sx-4.webp" alt=""></div><h3>Καλύτερη οργάνωση χρόνου και κόστους</h3><p>Οι θεραπείες προγραμματίζονται με σωστή σειρά και προτεραιότητες. Έτσι, διευκολύνεται ο συντονισμός των επισκέψεων, περιορίζονται οι περιττές μετακινήσεις και εξοικονομείται πολύτιμος χρόνος, διευκολύνοντας τον προσωπικό αλλά και τον οικονομικό σας προγραμματισμό.</p></div><div class="feat"><div class="fi"><img src="assets/services/ic-sx-5.webp" alt=""></div><h3>Φροντίδα προσαρμοσμένη στις δικές σας ανάγκες</h3><p>Κάθε σχέδιο θεραπείας διαμορφώνεται λαμβάνοντας υπόψη όχι μόνο την κατάσταση των δοντιών, αλλά και τις προσωπικές επιθυμίες, τις προσδοκίες, τον διαθέσιμο χρόνο και τις οικονομικές δυνατότητες του ασθενούς.</p></div></div></div></section>
+<section class="sec"><div class="wrap" style="max-width:900px"><h2>Μία συνολική προσέγγιση, από την αρχή έως το τέλος</h2><p>Στο DrSmile, ακόμη και τα σύνθετα οδοντιατρικά περιστατικά μπορούν να αξιολογούνται συνδυαστικά, με τη συνεργασία της κατάλληλης ομάδας.</p><p>Με αυτόν τον τρόπο επιδιώκεται να αποφεύγονται οι αποσπασματικές θεραπείες και να εξασφαλίζεται μια ολοκληρωμένη αντιμετώπιση, με κοινή θεραπευτική κατεύθυνση.</p><p>Εφόσον κατά την πορεία της θεραπείας προκύψουν νέα δεδομένα, το σχέδιο επανεξετάζεται και κάθε προτεινόμενη αλλαγή συζητείται πριν από την εφαρμογή της.</p></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap slinks"><a href="team.html">Η ομάδα του DrSmile <i class="ti ti-arrow-right"></i></a><a href="index-v10.html#services">Υπηρεσίες <i class="ti ti-arrow-right"></i></a></div></section>
+<section class="sec"><div class="wrap epi"><p class="cl"><strong>Πολλές ειδικότητες. Μία φιλοσοφία φροντίδας.</strong></p><div class="b1">DrSmile- πολυοδοντιατρείο</div><div class="b2">Παρχαρίδου Αναστασία και συνεργάτες</div><div class="b3">Δημιουργούμε χαμόγελα όπως ακριβώς σας αξίζει!</div></div></section>
 <section class="ctaband">
   <div class="wrap">
     <h2>Κλείστε το <em>ραντεβού σας.</em></h2>

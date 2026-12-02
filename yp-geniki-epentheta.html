@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Επένθετα - Ολικό χτίσιμο δοντιών | DrSmile Πολυοδοντιατρείο, Εύοσμος Θεσσαλονίκης</title>
-<meta name="description" content="Επένθετα - Ολικό χτίσιμο δοντιών στο DrSmile Πολυοδοντιατρείο, Εύοσμος Θεσσαλονίκης.">
+<title>Επένθετα – Ολικό χτίσιμο δοντιών | DrSmile Πολυοδοντιατρείο, Εύοσμος Θεσσαλονίκης</title>
+<meta name="description" content="Ένα πολύ κατεστραμμένο δόντι δεν σημαίνει απαραίτητα ένα χαμένο δόντι!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..600;1,400..600&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
@@ -165,6 +165,17 @@ body.nav-open .fab-stack{display:none}
 .svc-hero p{font-size:16px;line-height:1.8;color:var(--charcoal-2);margin-bottom:12px}
 .epi .so{font-size:14px;color:var(--muted);margin-bottom:22px}
 .epi-hr{border:0;border-top:1px solid var(--line);width:120px;margin:0 auto 18px}
+.slead{font-family:var(--fs);font-style:italic;font-size:clamp(19px,2vw,24px);color:var(--gold-deep);margin-bottom:14px;line-height:1.4}
+.ssub{margin-top:22px}.ssub h3{font-size:16px;font-weight:700;margin-bottom:2px}
+.fsub{font-family:var(--fs);font-style:italic;color:var(--gold-deep);font-size:17px;margin:2px 0 8px}
+.feats.cols-2{grid-template-columns:repeat(2,1fr)}.feats.cols-4{grid-template-columns:repeat(2,1fr)}
+.feats:has(.feat:nth-child(5)){grid-template-columns:repeat(3,1fr)}
+.sinfo{margin:34px auto 0;max-width:980px}
+.fi-missing{border:1.5px dashed var(--gold-soft);color:var(--gold-deep);font-size:26px}
+.ph.missing{min-height:260px}
+.slinks{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.slinks a{padding:12px 22px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:14px;color:var(--gold-deep);background:var(--warm-white)}
+.slinks a:hover{background:var(--gold-deep);color:#fff}
 .svc-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 .svc-intro p{font-size:16.5px;line-height:1.85;color:var(--charcoal-2);margin-bottom:14px}
 .ph{border:1.5px dashed var(--gold-soft);background:rgba(233,217,184,.18);border-radius:220px 220px 20px 20px;min-height:340px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--gold-deep);font-size:13px;font-weight:600;letter-spacing:.04em}
@@ -208,7 +219,7 @@ body.nav-open .fab-stack{display:none}
 .subgroup:first-child{margin-top:0}
 .subgroup h3{font-family:var(--fs);font-size:26px;font-weight:400;margin-bottom:16px;color:var(--gold-deep)}
 .cat-ic{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 18px;display:block}
-@media(max-width:920px){.svc-hero,.svc-intro,.split{grid-template-columns:1fr;gap:28px}.split.rev>.ph{order:0}.feats{grid-template-columns:1fr}.subgrid{grid-template-columns:1fr 1fr}.ph{min-height:280px}}
+@media(max-width:920px){.svc-hero,.svc-intro,.split{grid-template-columns:1fr;gap:28px}.split.rev>.ph{order:0}.feats,.feats.cols-2,.feats.cols-4,.feats:has(.feat:nth-child(5)){grid-template-columns:1fr}.subgrid{grid-template-columns:1fr 1fr}.ph{min-height:280px}}
 @media(max-width:560px){.subgrid{grid-template-columns:1fr}.whybox{padding:28px 22px}.feat{border-radius:120px 120px 18px 18px}}
 </style>
 <style id="svc-menu-css">
@@ -293,8 +304,12 @@ body.nav-open .fab-stack{display:none}
 </div>
 
 <nav class="wrap crumbs"><a href="index-v10.html">Αρχική</a> <span>/</span> <a href="index-v10.html#services">Υπηρεσίες</a> <span>/</span> <a href="yp-geniki.html">Γενική Οδοντιατρική</a> <span>/</span> <span>Επένθετα - Ολικό χτίσιμο δοντιών</span></nav>
-<header class="wrap page-hero"><span class="label">Γενική Οδοντιατρική</span><h1>Επένθετα - Ολικό χτίσιμο δοντιών</h1></header>
-<section class="sec"><div class="wrap"><div class="pending"><i class="ti ti-pencil" style="font-size:26px;color:var(--gold-deep)"></i><p style="margin-top:10px">Το κείμενο αυτής της σελίδας έρχεται σύντομα από το DrSmile.</p></div></div></section>
+<header class="wrap svc-hero"><div><span class="label">Γενική Οδοντιατρική</span><h1>Επένθετα – Ολικό χτίσιμο δοντιών</h1><p class="lead-q">Ένα πολύ κατεστραμμένο δόντι δεν σημαίνει απαραίτητα ένα χαμένο δόντι!</p><p>Όταν ένα δόντι έχει χάσει μεγάλο μέρος της δομής του εξαιτίας τερηδόνας, κατάγματος ή εκτεταμένων παλαιών σφραγισμάτων, η αποκατάστασή του απαιτεί κάτι περισσότερο από μια απλή έμφραξη.</p><p>Με το ολικό χτίσιμο δοντιού αναπληρώνεται η χαμένη οδοντική ουσία και αποκαθίστανται η ανατομία, η λειτουργικότητα και η αισθητική του, με στόχο τη διατήρηση του φυσικού δοντιού.</p><p>Στο DrSmile, στον Εύοσμο Θεσσαλονίκης, η αποκατάσταση σχεδιάζεται εξατομικευμένα και μπορεί να πραγματοποιηθεί με δύο διαφορετικές τεχνικές.</p></div><figure class="sph wide"><img src="assets/services/epentheta-hero.webp" alt="" loading="lazy" width="1400" height="1161"></figure></header>
+<section class="sec"><div class="wrap split"><figure class="sph wide"><img src="assets/services/epentheta-amesa-emmesa.webp" alt="" loading="lazy" width="1800" height="1205"></figure><div><div class="ssub"><h3>Άμεσο ολικό χτίσιμο δοντιού</h3><p class="fsub">(Άμεσο επένθετο)</p><p>Η αποκατάσταση πραγματοποιείται απευθείας στο οδοντιατρείο, με τη χρήση σύγχρονων σύνθετων ρητινών και υλικών με υαλονήματα.</p><p>Η θεραπεία ολοκληρώνεται σε μία μόνο συνεδρία.</p></div><div class="ssub"><h3>Έμμεσο ολικό χτίσιμο</h3><p class="fsub">(Έμμεσο επένθετο)</p><p>Στην έμμεση τεχνική, η αποκατάσταση κατασκευάζεται εκτός στόματος, με τη συνεργασία οδοντοτεχνίτη</p></div></div></div></section>
+<section class="sec"><div class="wrap" style="max-width:900px"><h2>Ποια επιλογή είναι καλύτερη για εσάς;</h2><p class="slead">Δεν χρειάζονται όλα τα δόντια την ίδια αποκατάσταση!</p><p>Η καταλληλότερη τεχνική επιλέγεται σύμφωνα με την κατάσταση του δοντιού, την έκταση της φθοράς, τις μασητικές δυνάμεις και τις προσωπικές σας ανάγκες.</p></div></section>
+<section class="sec"><div class="wrap"><h2 class="svc-h2">Τι κερδίζετε με το ολικό χτίσιμο δοντιού;</h2><div class="feats cols-4"><div class="feat"><h3>Διατηρείται το φυσικό σας δόντι</h3><p>Όταν υπάρχουν οι κατάλληλες προϋποθέσεις, μπορεί να αποφευχθεί η εξαγωγή ή μια πιο εκτεταμένη προσθετική αποκατάσταση.</p></div><div class="feat"><h3>Αποκαθίσταται η άνεση στη μάσηση</h3><p>Το δόντι ανακτά τη φυσική του μορφή και τη δυνατότητα να συμμετέχει σωστά στη μάσηση, χωρίς τις δυσκολίες που μπορεί να προκαλεί μια εκτεταμένη φθορά.</p></div><div class="feat"><h3>Το αποτέλεσμα εναρμονίζεται με το χαμόγελό σας</h3><p>Με τη χρήση σύγχρονων αισθητικών υλικών, η αποκατάσταση προσαρμόζεται στο φυσικό χρώμα και στην ανατομία των υπόλοιπων δοντιών.</p></div><div class="feat"><h3>Προστατεύεται η οδοντική ουσία που έχει απομείνει</h3><p>Η θεραπεία σχεδιάζεται με στόχο τη διατήρηση των υγιών ιστών και την ενίσχυση της λειτουργικότητας του δοντιού.</p></div></div><figure class="sinfo"><figure class="sph wide"><img src="assets/services/epentheta-pleonektimata.webp" alt="" loading="lazy" width="1800" height="1188"></figure></figure></div></section>
+<section class="sec"><div class="wrap" style="max-width:900px"><h2>Πόσο διαρκεί ένα ολικό χτίσιμο δοντιού;</h2><p>Η διάρκεια ζωής της αποκατάστασης εξαρτάται από την έκταση της αρχικής βλάβης, το υλικό που χρησιμοποιείται, τις μασητικές δυνάμεις και τη στοματική υγιεινή.</p><p>Με την κατάλληλη φροντίδα και τον τακτικό οδοντιατρικό έλεγχο, η αποκατάσταση μπορεί να διατηρηθεί λειτουργική και αισθητικά αρμονική για πολλά χρόνια.</p></div></section>
+<section class="sec"><div class="wrap epi"><p class="cl">Γιατί κάθε φυσικό δόντι αξίζει να διατηρείται, όταν αυτό είναι κλινικά εφικτό!</p><div class="b1">DrSmile- πολυοδοντιατρείο</div><div class="b2">Παρχαρίδου Αναστασία και συνεργάτες</div><div class="b3">Δημιουργούμε χαμόγελα όπως ακριβώς σας αξίζει!</div></div></section>
 <section class="ctaband">
   <div class="wrap">
     <h2>Κλείστε το <em>ραντεβού σας.</em></h2>

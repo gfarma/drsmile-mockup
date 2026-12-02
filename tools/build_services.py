@@ -140,6 +140,14 @@ CONTENT = {
   epilogue=("DrSmile- πολυοδοντιατρείο", "Παρχαρίδου Αναστασία και συνεργάτες", "Δημιουργούμε χαμόγελα όπως ακριβώς σας αξίζει")),
 }
 
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from services_content_v2 import V2
+CONTENT.update(V2)
+
+def fmt(x):  # αυτούσιο κείμενο· «**…**» = έντονα
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", E(x))
+
 CSS = """
 .crumbs{font-size:12.5px;color:var(--muted);padding-top:26px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .crumbs a{color:var(--gold-deep)}
@@ -151,6 +159,17 @@ CSS = """
 .svc-hero p{font-size:16px;line-height:1.8;color:var(--charcoal-2);margin-bottom:12px}
 .epi .so{font-size:14px;color:var(--muted);margin-bottom:22px}
 .epi-hr{border:0;border-top:1px solid var(--line);width:120px;margin:0 auto 18px}
+.slead{font-family:var(--fs);font-style:italic;font-size:clamp(19px,2vw,24px);color:var(--gold-deep);margin-bottom:14px;line-height:1.4}
+.ssub{margin-top:22px}.ssub h3{font-size:16px;font-weight:700;margin-bottom:2px}
+.fsub{font-family:var(--fs);font-style:italic;color:var(--gold-deep);font-size:17px;margin:2px 0 8px}
+.feats.cols-2{grid-template-columns:repeat(2,1fr)}.feats.cols-4{grid-template-columns:repeat(2,1fr)}
+.feats:has(.feat:nth-child(5)){grid-template-columns:repeat(3,1fr)}
+.sinfo{margin:34px auto 0;max-width:980px}
+.fi-missing{border:1.5px dashed var(--gold-soft);color:var(--gold-deep);font-size:26px}
+.ph.missing{min-height:260px}
+.slinks{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.slinks a{padding:12px 22px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:14px;color:var(--gold-deep);background:var(--warm-white)}
+.slinks a:hover{background:var(--gold-deep);color:#fff}
 .svc-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 .svc-intro p{font-size:16.5px;line-height:1.85;color:var(--charcoal-2);margin-bottom:14px}
 .ph{border:1.5px dashed var(--gold-soft);background:rgba(233,217,184,.18);border-radius:220px 220px 20px 20px;min-height:340px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--gold-deep);font-size:13px;font-weight:600;letter-spacing:.04em}
@@ -194,7 +213,7 @@ CSS = """
 .subgroup:first-child{margin-top:0}
 .subgroup h3{font-family:var(--fs);font-size:26px;font-weight:400;margin-bottom:16px;color:var(--gold-deep)}
 .cat-ic{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 18px;display:block}
-@media(max-width:920px){.svc-hero,.svc-intro,.split{grid-template-columns:1fr;gap:28px}.split.rev>.ph{order:0}.feats{grid-template-columns:1fr}.subgrid{grid-template-columns:1fr 1fr}.ph{min-height:280px}}
+@media(max-width:920px){.svc-hero,.svc-intro,.split{grid-template-columns:1fr;gap:28px}.split.rev>.ph{order:0}.feats,.feats.cols-2,.feats.cols-4,.feats:has(.feat:nth-child(5)){grid-template-columns:1fr}.subgrid{grid-template-columns:1fr 1fr}.ph{min-height:280px}}
 @media(max-width:560px){.subgrid{grid-template-columns:1fr}.whybox{padding:28px 22px}.feat{border-radius:120px 120px 18px 18px}}
 """
 
@@ -221,6 +240,8 @@ def page(fname, title, desc, body):
     io.open(fname, "w", encoding="utf-8", newline="").write(h + body + TAIL)
 
 def ph(label, wide=False):
+    if label.startswith("MISSING:"):
+        return '<div class="ph missing"><div><i class="ti ti-photo-off"></i>Αναμένεται φωτογραφία από το DrSmile</div></div>'
     if label.startswith("assets/"):
         from PIL import Image  # κάθετη φωτογραφία = καμάρα, οριζόντια = στρογγυλεμένο ορθογώνιο
         w, h = Image.open(label).size
@@ -251,6 +272,8 @@ def epilogue(d):
     return s + '</div></section>\n'
 
 def content_body(d):
+    if "sections" in d:
+        return render_sections(d)
     s = ''
     s += '<section class="sec"><div class="wrap"><h2 class="svc-h2">%s</h2><div class="feats">%s</div></div></section>\n' % (
         E(d["feat_title"]), ''.join('<div class="feat"><div class="fi">%s</div><h3>%s</h3><p>%s</p></div>' % (('<img src="%s" alt="">' % i) if i.startswith("assets/") else ('<i class="ti %s"></i>' % i), E(t), E(p)) for i, t, p in d["feats"]))
@@ -266,6 +289,45 @@ def content_body(d):
     s += split(d["freq"], True)
     if d.get("extra"): s += split(d["extra"], False)
     return s + epilogue(d)
+
+def _icon(i):
+    if not i: return ""
+    if i.startswith("MISSING:"): return '<div class="fi fi-missing"><i class="ti ti-photo-off"></i></div>'
+    if i.startswith("assets/"): return '<div class="fi"><img src="%s" alt=""></div>' % i
+    return '<div class="fi"><i class="ti %s"></i></div>' % i
+
+def render_sections(d):
+    out = ""
+    for sec in d["sections"]:
+        t = sec["t"]
+        if t == "feats":
+            items = "".join('<div class="feat">%s<h3>%s</h3>%s<p>%s</p></div>' % (
+                _icon(it.get("icon")), fmt(it["title"]),
+                '<p class="fsub">%s</p>' % fmt(it["sub"]) if it.get("sub") else "", fmt(it["desc"])) for it in sec["items"])
+            cols = " cols-%d" % len(sec["items"]) if len(sec["items"]) in (2, 4) else ""
+            img = '<figure class="sinfo">%s</figure>' % ph(sec["image"], True) if sec.get("image") else ""
+            out += '<section class="sec"><div class="wrap"><h2 class="svc-h2">%s</h2><div class="feats%s">%s</div>%s</div></section>\n' % (fmt(sec["title"]), cols, items, img)
+        elif t == "text":
+            inner = ""
+            if sec.get("title"): inner += "<h2>%s</h2>" % fmt(sec["title"])
+            if sec.get("lead"): inner += '<p class="slead">%s</p>' % fmt(sec["lead"])
+            inner += "".join("<p>%s</p>" % fmt(p) for p in sec.get("ps", []))
+            for sb in sec.get("subs", []):
+                inner += '<div class="ssub"><h3>%s</h3>%s%s</div>' % (fmt(sb["title"]),
+                    '<p class="fsub">%s</p>' % fmt(sb["sub"]) if sb.get("sub") else "", "".join("<p>%s</p>" % fmt(p) for p in sb["ps"]))
+            inner += "".join("<p>%s</p>" % fmt(p) for p in sec.get("after", []))
+            if sec.get("photo"):
+                out += '<section class="sec"><div class="wrap split">%s<div>%s</div></div></section>\n' % (ph(sec["photo"]), inner)
+            else:
+                out += '<section class="sec"><div class="wrap" style="max-width:900px">%s</div></section>\n' % inner
+        elif t == "links":
+            out += '<section class="sec" style="padding-top:0"><div class="wrap slinks">%s</div></section>\n' % "".join(
+                '<a href="%s">%s <i class="ti ti-arrow-right"></i></a>' % (h, E(x)) for x, h in sec["items"])
+    epi = d.get("epilogue", EPILOGUE)
+    out += '<section class="sec"><div class="wrap epi">%s%s</div></section>\n' % (
+        "".join('<p class="cl">%s</p>' % fmt(c) for c in d.get("closing") or []),
+        ('<div class="b1">%s</div><div class="b2">%s</div><div class="b3">%s</div>' % tuple(E(x) for x in epi)) if epi else "")
+    return out
 
 PENDING = '<section class="sec"><div class="wrap"><div class="pending"><i class="ti ti-pencil" style="font-size:26px;color:var(--gold-deep)"></i><p style="margin-top:10px">Το κείμενο αυτής της σελίδας έρχεται σύντομα από το DrSmile.</p></div></div></section>\n'
 
@@ -294,12 +356,12 @@ for c in CATS:
         d = CONTENT.get(key)
         body = crumbs((name, cat_url(c)), (t, None))
         if d:
-            body += '<header class="wrap svc-hero"><div><span class="label">%s</span><h1>%s</h1><p class="lead-q">%s</p>%s</div>%s</header>\n' % (
-                E(name), E(d.get("h1", t)), E(d["lead"]), ''.join('<p>%s</p>' % E(p) for p in d["intro"]), ph(d["hero_photo"]))
+            body += '<header class="wrap svc-hero"><div><span class="label">%s</span><h1>%s</h1>%s%s</div>%s</header>\n' % (
+                E(name), E(d.get("h1", t)), ('<p class="lead-q">%s</p>' % fmt(d["lead"])) if d.get("lead") else "", ''.join('<p>%s</p>' % fmt(p) for p in d["intro"]), ph(d["hero_photo"]))
         else:
             body += '<header class="wrap page-hero"><span class="label">%s</span><h1>%s</h1></header>\n' % (E(name), E(t))
         body += content_body(d) if d else PENDING
-        page(sub_url(c, s), t, (d["lead"] if d else "%s στο DrSmile Πολυοδοντιατρείο, Εύοσμος Θεσσαλονίκης." % t), body + CTA)
+        page(sub_url(c, s), d.get("h1", t) if d else t, ((d.get("lead") or d["intro"][0]).replace("**", "") if d else "%s στο DrSmile Πολυοδοντιατρείο, Εύοσμος Θεσσαλονίκης." % t), body + CTA)
         count += 1
 
 # Το μενού «Υπηρεσίες» το γράφει ολόκληρο το drill-down παρακάτω (markers svc-menu).
