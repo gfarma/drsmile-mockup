@@ -159,6 +159,9 @@ CSS = """
 .svc-hero p{font-size:16px;line-height:1.8;color:var(--charcoal-2);margin-bottom:12px}
 .epi .so{font-size:14px;color:var(--muted);margin-bottom:22px}
 .epi-hr{border:0;border-top:1px solid var(--line);width:120px;margin:0 auto 18px}
+.svc-hero.solo{grid-template-columns:1fr;max-width:900px}
+.slist{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:16px}.slist li{display:flex;gap:12px;font-size:15.5px;line-height:1.6}.slist li i{color:var(--gold-deep);font-size:20px;flex:none;margin-top:1px}
+.whybox h2+p{margin-top:6px}.whybox p{font-size:15.5px;line-height:1.8;color:var(--charcoal-2);margin-top:10px}
 .slead{font-family:var(--fs);font-style:italic;font-size:clamp(19px,2vw,24px);color:var(--gold-deep);margin-bottom:14px;line-height:1.4}
 .ssub{margin-top:22px}.ssub h3{font-size:16px;font-weight:700;margin-bottom:2px}
 .fsub{font-family:var(--fs);font-style:italic;color:var(--gold-deep);font-size:17px;margin:2px 0 8px}
@@ -320,6 +323,13 @@ def render_sections(d):
                 out += '<section class="sec"><div class="wrap split">%s<div>%s</div></div></section>\n' % (ph(sec["photo"]), inner)
             else:
                 out += '<section class="sec"><div class="wrap" style="max-width:900px">%s</div></section>\n' % inner
+        elif t == "list":
+            inner = ("<h2>%s</h2>" % fmt(sec["title"])) if sec.get("title") else ""
+            inner += "".join("<p>%s</p>" % fmt(p) for p in sec.get("ps", []))
+            inner += '<ul class="slist">%s</ul>' % "".join('<li><i class="ti ti-circle-check"></i><span>%s</span></li>' % fmt(x) for x in sec["items"])
+            out += '<section class="sec"><div class="wrap"><div class="whybox">%s</div></div></section>\n' % inner
+        elif t == "image":
+            out += '<section class="sec"><div class="wrap"><figure class="sinfo">%s</figure></div></section>\n' % ph(sec["image"], True)
         elif t == "links":
             out += '<section class="sec" style="padding-top:0"><div class="wrap slinks">%s</div></section>\n' % "".join(
                 '<a href="%s">%s <i class="ti ti-arrow-right"></i></a>' % (h, E(x)) for x, h in sec["items"])
@@ -356,8 +366,8 @@ for c in CATS:
         d = CONTENT.get(key)
         body = crumbs((name, cat_url(c)), (t, None))
         if d:
-            body += '<header class="wrap svc-hero"><div><span class="label">%s</span><h1>%s</h1>%s%s</div>%s</header>\n' % (
-                E(name), E(d.get("h1", t)), ('<p class="lead-q">%s</p>' % fmt(d["lead"])) if d.get("lead") else "", ''.join('<p>%s</p>' % fmt(p) for p in d["intro"]), ph(d["hero_photo"]))
+            body += '<header class="wrap svc-hero%s"><div><span class="label">%s</span><h1>%s</h1>%s%s</div>%s</header>\n' % (
+                "" if d.get("hero_photo") else " solo", E(name), E(d.get("h1", t)), ('<p class="lead-q">%s</p>' % fmt(d["lead"])) if d.get("lead") else "", ''.join('<p>%s</p>' % fmt(p) for p in d["intro"]), ph(d["hero_photo"]) if d.get("hero_photo") else "")
         else:
             body += '<header class="wrap page-hero"><span class="label">%s</span><h1>%s</h1></header>\n' % (E(name), E(t))
         body += content_body(d) if d else PENDING
