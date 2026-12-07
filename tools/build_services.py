@@ -216,7 +216,7 @@ CSS = """
 .subgroup:first-child{margin-top:0}
 .subgroup h3{font-family:var(--fs);font-size:26px;font-weight:400;margin-bottom:16px;color:var(--gold-deep)}
 .cat-ic{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 18px;display:block}
-@media(max-width:920px){.svc-hero,.svc-intro,.split{grid-template-columns:1fr;gap:28px}.split.rev>.ph{order:0}.feats,.feats.cols-2,.feats.cols-4,.feats:has(.feat:nth-child(5)){grid-template-columns:1fr}.subgrid{grid-template-columns:1fr 1fr}.ph{min-height:280px}}
+@media(max-width:920px){.svc-hero:not(.solo){display:flex;flex-direction:column;gap:0}.svc-hero:not(.solo)>div{display:contents}.svc-hero:not(.solo)>div>*{order:3}.svc-hero:not(.solo) .label,.svc-hero:not(.solo) h1{order:1}.svc-hero:not(.solo)>.sph{order:2;width:min(240px,62%);margin:22px auto 4px}.svc-hero,.svc-intro,.split{grid-template-columns:1fr;gap:28px}.split.rev>.ph{order:0}.feats,.feats.cols-2,.feats.cols-4,.feats:has(.feat:nth-child(5)){grid-template-columns:1fr}.subgrid{grid-template-columns:1fr 1fr}.ph{min-height:280px}}
 @media(max-width:560px){.subgrid{grid-template-columns:1fr}.whybox{padding:28px 22px}.feat{border-radius:120px 120px 18px 18px}}
 """
 
